@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mall Wayfinding Kiosk</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" href="styles.css?v=v1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="kiosk-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="header">
+                <h1>Grand Oasis Mall</h1>
+                <p>Directory & Wayfinding</p>
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search stores, dining, services...">
+                <button id="clearSearch" class="hidden"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="fashion">Fashion</button>
+                <button class="category-btn" data-category="dining">Dining</button>
+                <button class="category-btn" data-category="services">Services</button>
+                <button class="category-btn" data-category="electronics">Tech</button>
+            </div>
+
+            <div class="directory-list" id="directoryList">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Store Details Panel (Hidden by default) -->
+            <div class="store-details" id="storeDetails">
+                <button id="backToDirectory" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Directory</button>
+                <div class="store-info-content">
+                    <div class="store-logo" id="detailLogo"></div>
+                    <h2 id="detailName">Store Name</h2>
+                    <p class="store-category" id="detailCategory">Category</p>
+                    <p class="store-desc" id="detailDesc">Store description goes here.</p>
+                    <div class="store-meta">
+                        <p><i class="far fa-clock"></i> <span id="detailHours">10:00 AM - 9:00 PM</span></p>
+                        <p><i class="fas fa-phone"></i> <span id="detailPhone">(555) 123-4567</span></p>
+                    </div>
+                    <button id="getDirectionsBtn" class="primary-btn"><i class="fas fa-location-arrow"></i> Get Directions</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Map Area -->
+        <div class="map-area">
+            <div class="map-controls">
+                <button id="zoomIn"><i class="fas fa-plus"></i></button>
+                <button id="zoomOut"><i class="fas fa-minus"></i></button>
+                <button id="resetMap"><i class="fas fa-compress"></i></button>
+            </div>
+            
+            <div class="map-container" id="mapContainer">
+                <svg id="mallMap" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+                        </pattern>
+                        <filter id="shadow">
+                            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.1"/>
+                        </filter>
+                    </defs>
+                    <rect width="1000" height="800" fill="url(#grid)" />
+                    
+                    <!-- Mall Corridors Background -->
+                    <path d="M 150 150 L 850 150 L 850 650 L 150 650 Z" fill="#f5f5f5" stroke="#dcdcdc" stroke-width="2" rx="20"/>
+                    <path d="M 400 150 L 600 150 L 600 650 L 400 650 Z" fill="#ffffff" />
+                    <path d="M 150 350 L 850 350 L 850 450 L 150 450 Z" fill="#ffffff" />
+                    
+                    <!-- Stores group -->
+                    <g id="storesLayer"></g>
+                    
+                    <!-- Path Layer -->
+                    <g id="pathLayer"></g>
+                    
+                    <!-- You Are Here Marker -->
+                    <g id="kioskMarker" transform="translate(500, 400)">
+                        <circle cx="0" cy="0" r="15" fill="#10181f" filter="url(#shadow)"/>
+                        <circle cx="0" cy="0" r="6" fill="#00b7af"/>
+                        <text x="0" y="-20" text-anchor="middle" font-weight="bold" font-size="12" fill="#10181f">You Are Here</text>
+                    </g>
+                </svg>
+            </div>
+            
+            <div id="directionsPanel" class="directions-panel hidden">
+                <h3><i class="fas fa-walking"></i> Navigation</h3>
+                <p id="navigationText">Follow the highlighted path to your destination.</p>
+                <p class="est-time">Est. walking time: <span id="estTime">2 mins</span></p>
+                <button id="clearDirections" class="secondary-btn">End Navigation</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js?v=v1"></script>
+</body>
+</html>
